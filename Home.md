@@ -10,8 +10,6 @@ ktls-utils provides a suite of user space tooling that handles TLS handshakes fo
 
 When a kernel consumer needs a TLS session, an upcall is done to a ktls-utils component, which uses a user space TLS implementation to perform a TLS handshake with the peer host. When the handshake completes, ktls-utils instantiates the kernel consumer's socket as a KTLS socket, enabling the kernel consumer to use the TLS record protocol transparently.
 
-[Design Materials](https://github.com/oracle/ktls-utils/wiki/Design-Materials)
-
 ### Further requirements
 
 * These mechanisms must maintain the authentication material separately and securely for each network namespace.
@@ -23,3 +21,8 @@ When a kernel consumer needs a TLS session, an upcall is done to a ktls-utils co
 ### Items that cannot be supported via a user agent
 
 One long-term requirement is support for NFSROOT using TLS, and the block equivalent of hosting the root filesystem on an NVMe device using TCP with TLS. This usage scenario is impossible to implement with a user agent that is stored on the root filesystem. Once the ktls-utils infrastructure described here is established, some or all of the handshake implementation will have to be moved into the kernel to support protected root filesystems properly.
+
+### More information
+
+* [x.509 Certificate Recipes](https://github.com/oracle/ktls-utils/wiki/Certificate-Recipes)
+* [Design Materials](https://github.com/oracle/ktls-utils/wiki/Design-Materials)
