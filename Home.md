@@ -10,7 +10,7 @@ ktls-utils provides a suite of user space tooling that handles TLS handshakes fo
 
 When a kernel consumer needs a TLS session, an upcall is done to a ktls-utils component, which uses a user space TLS implementation to perform a TLS handshake with the peer host. When the handshake completes, ktls-utils instantiates the kernel consumer's socket as a KTLS socket, enabling the kernel consumer to use the TLS record protocol transparently.
 
-[Design Materials](https://github.com/chucklever/ktls-utils/wiki/Design-Materials)
+[Design Materials](https://github.com/oracle/ktls-utils/wiki/Design-Materials)
 
 ### Further requirements
 
