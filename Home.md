@@ -10,19 +10,7 @@ ktls-utils provides a suite of user space tooling that handles TLS handshakes fo
 
 When a kernel consumer needs a TLS session, an upcall is done to a ktls-utils component, which uses a user space TLS implementation to perform a TLS handshake with the peer host. When the handshake completes, ktls-utils instantiates the kernel consumer's socket as a KTLS socket, enabling the kernel consumer to use the TLS record protocol transparently.
 
-### Design materials
-
-As the components of ktls-utils are developed, their design can be discussed and documented here on this wiki.
-
-Initially we envision the use of kernel keyrings for two purposes:
-
-1. Administrative interfaces such as mount.nfs will prime a special kernel keyring (via add_key(2)) with x.509 certificates or pre-shared keys that enable ktls-utils to authenticate the communicating peers. When a handshake is needed, ktls-utils user agents search this keyring for appropriate authentication material.
-
-2. A second kernel keyring can be used to pass handshake requests to ktls-utils using the request_key mechanism or something similar. The kernel passes a socket that needs to be instantiated for use with KTLS, and the ktls-utils user agent performs a TLS handshake on that socket and returns it to the kernel.
-
-Design documents to appear on separate pages.
-
-* [TLS Peer Identities](https://github.com/chucklever/ktls-utils/wiki/TLS-Peer-Identities)
+[Design Materials](https://github.com/chucklever/ktls-utils/wiki/Design-Materials)
 
 ### Further requirements
 
@@ -35,5 +23,3 @@ Design documents to appear on separate pages.
 ### Items that cannot be supported via a user agent
 
 One long-term requirement is support for NFSROOT using TLS, and the block equivalent of hosting the root filesystem on an NVMe device using TCP with TLS. This usage scenario is impossible to implement with a user agent that is stored on the root filesystem. Once the ktls-utils infrastructure described here is established, some or all of the handshake implementation will have to be moved into the kernel to support protected root filesystems properly.
-
-
