@@ -11,6 +11,7 @@ Initially we envision the use of kernel keyrings for two purposes:
 2. A second kernel keyring can be used to pass handshake requests to ktls-utils using the request_key mechanism or something similar. The kernel passes a socket that needs to be instantiated for use with KTLS, and the ktls-utils user agent performs a TLS handshake on that socket and returns it to the kernel.
 
 * [TLS Peer Identities](TLS-Peer-Identities)
+* [NFS mTLS Client Identities](NFS-mTLS-Client-Identities)
 
 
 ### Further requirements
