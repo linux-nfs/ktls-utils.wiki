@@ -12,6 +12,7 @@ Initially we envision the use of kernel keyrings for two purposes:
 
 * [TLS Peer Identities](TLS-Peer-Identities)
 * [NFS mTLS Client Identities](NFS-mTLS-Client-Identities)
+* [DANE Server Authentication](DANE-Server-Authentication)
 
 
 ### Further requirements
