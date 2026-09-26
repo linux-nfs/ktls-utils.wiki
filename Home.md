@@ -12,5 +12,5 @@ When a kernel consumer needs a TLS session, an upcall is done to a ktls-utils co
 
 ### More information
 
-* [x.509 Certificate Recipes](https://github.com/oracle/ktls-utils/wiki/Certificate-Recipes)
-* [Design Materials](https://github.com/oracle/ktls-utils/wiki/Design-Materials)
+* [x.509 Certificate Recipes](Certificate-Recipes)
+* [Design Materials](Design-Materials)
