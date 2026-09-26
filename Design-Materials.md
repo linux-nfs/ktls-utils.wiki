@@ -24,3 +24,9 @@ Initially we envision the use of kernel keyrings for two purposes:
 ### Items that cannot be supported via a user agent
 
 One long-term requirement is support for NFSROOT using TLS, and the block equivalent of hosting the root filesystem on an NVMe device using TCP with TLS. This usage scenario is impossible to implement with a user agent that is stored on the root filesystem. Once the ktls-utils infrastructure described here is established, some or all of the handshake implementation will have to be moved into the kernel to support protected root filesystems properly.
+
+### TLS library choice
+
+ktls-utils uses GnuTLS for its handshakes. That is a licensing decision rather than a technical preference. ktls-utils is released under GPLv2, the same license as the kernel it serves, and the Apache License 2.0 that OpenSSL carries since version 3.0 is not compatible with GPLv2. GnuTLS is LGPLv2.1 or later, which is.
+
+The same constraint applies to any proposal to add an alternative backend or to port a component to another language: a TLS library that is available only under Apache-2.0 is ruled out regardless of its technical merit. A library offered under several licenses, one of them GPLv2-compatible, is acceptable. rustls (Apache-2.0, MIT, or ISC at the user's choice) is an example.
